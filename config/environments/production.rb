@@ -64,7 +64,7 @@ Rails.application.configure do
     user_name:            Rails.application.credentials.dig(:smtp, :user_name),
     password:             Rails.application.credentials.dig(:smtp, :password),
     authentication:       :plain,
-    ssl:                  true,
+    enable_starttls_auto: true,
     open_timeout:         30,
     read_timeout:         30
   }
