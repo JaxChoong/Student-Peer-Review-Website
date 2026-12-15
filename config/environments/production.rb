@@ -59,12 +59,12 @@ Rails.application.configure do
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
     address:              Rails.application.credentials.dig(:smtp, :address) || "smtp.gmail.com",
-    port:                 Rails.application.credentials.dig(:smtp, :port) || 587,
+    port:                 Rails.application.credentials.dig(:smtp, :port) || 465,
     domain:               ENV.fetch("APP_HOST", "sprs.tail28f96f.ts.net"),
     user_name:            Rails.application.credentials.dig(:smtp, :user_name),
     password:             Rails.application.credentials.dig(:smtp, :password),
     authentication:       :plain,
-    enable_starttls_auto: true,
+    ssl:                  true,
     open_timeout:         30,
     read_timeout:         30
   }
