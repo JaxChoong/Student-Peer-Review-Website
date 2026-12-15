@@ -2,7 +2,7 @@ require "net/http"
 require "uri"
 
 class MailgunApiDelivery
-  def initialize(**_options)
+  def initialize(_options = {})
   end
 
   def deliver!(mail)
