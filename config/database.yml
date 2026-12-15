@@ -7,22 +7,22 @@
 default: &default
   adapter: postgresql
   encoding: unicode
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  # comment these out for local dev
-  # host: localhost
-  username: <%= ENV.fetch("DB_USERNAME") { "postgres" } %>
-  password: <%= ENV.fetch("DB_PASSWORD") { "" } %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
 
 development:
   <<: *default
+  host: localhost
+  username: <%= ENV.fetch("DB_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "") %>
   database: student_peer_review_development
 
 test:
   <<: *default
+  host: localhost
+  username: <%= ENV.fetch("DB_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "") %>
   database: student_peer_review_test
 
-# Production reads the full DATABASE_URL set by Heroku / Supabase.
-# Set DATABASE_URL in your Heroku config vars — Rails merges it automatically.
 production:
   <<: *default
-  database: sprs_production
+  url: <%= ENV.fetch("DATABASE_URL") %>
